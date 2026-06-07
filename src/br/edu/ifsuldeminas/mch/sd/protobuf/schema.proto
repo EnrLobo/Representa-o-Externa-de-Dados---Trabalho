@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+// Define onde a classe Java gerada será salva
+option java_package = "br.edu.ifsuldeminas.mch.sd.protobuf";
+option java_outer_classname = "PersonProtos";
+
+message Address {
+  string patio = 1;
+  int32 number = 2;
+  string neighborhood = 3;
+  string zipCode = 4;
+  string city = 5;
+  string state = 6;
+}
+
+message Person {
+  string name = 1;
+  string cpf = 2;
+  int64 birthDay = 3; // Usamos int64 para representar a data em milissegundos
+  Address address = 4;
+}

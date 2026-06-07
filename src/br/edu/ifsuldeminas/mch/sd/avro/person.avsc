@@ -1,0 +1,25 @@
+{
+  "type": "record",
+  "name": "Person",
+  "namespace": "br.edu.ifsuldeminas.mch.sd.pojos",
+  "fields": [
+    {"name": "name", "type": "string"},
+    {"name": "cpf", "type": "string"},
+    {"name": "birthDay", "type": "long"},
+    {
+      "name": "address",
+      "type": {
+        "type": "record",
+        "name": "Address",
+        "fields": [
+          {"name": "patio", "type": "string"},
+          {"name": "number", "type": "int"},
+          {"name": "neighborhood", "type": "string"},
+          {"name": "zipCode", "type": "string"},
+          {"name": "city", "type": "string"},
+          {"name": "state", "type": "string"}
+        ]
+      }
+    }
+  ]
+}

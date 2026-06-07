@@ -1,0 +1,16 @@
+<component name="libraryTable">
+  <library name="avro-1.12.1">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/lib/avro-1.12.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jackson-annotations-3.0-rc5.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jackson-core-3.1.4.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jackson-databind-3.1.4.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/jackson-dataformat-msgpack-0.9.12.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/msgpack-core-0.9.12.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/protobuf-java-4.35.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/slf4j-api-2.0.18.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
