@@ -5,27 +5,22 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.msgpack.jackson.dataformat.MessagePackFactory;
 
 import java.io.File;
+import java.io.IOException;
 
 public class Reader {
-    public static void main(String[] args) {
-        try {
-            ObjectMapper objectMapper = new ObjectMapper(new MessagePackFactory());
 
-            objectMapper.setVisibility(com.fasterxml.jackson.annotation.PropertyAccessor.FIELD, com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility.ANY);
+    public Person deserialize(String inputFilePath) throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper(new MessagePackFactory());
 
-            File file = new File("person.msgpack");
+        // Mantém a visibilidade direta nos campos privados para contornar a falta de getters
+        objectMapper.setVisibility(
+                com.fasterxml.jackson.annotation.PropertyAccessor.FIELD,
+                com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility.ANY
+        );
 
-            // Lê o arquivo binário e reconstrói o objeto Person
-            Person joao = objectMapper.readValue(file, Person.class);
+        File file = new File(inputFilePath);
 
-            if (joao != null) {
-                System.out.println("Objeto recuperado com sucesso:\n");
-                System.out.println(joao);
-                System.out.println(joao.getAddress());
-            }
-        } catch (Exception e) {
-            System.out.println("Objeto não pode ser desserializado.");
-            e.printStackTrace();
-        }
+        // Lê o arquivo binário e reconstrói o objeto Person
+        return objectMapper.readValue(file, Person.class);
     }
 }

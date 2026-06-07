@@ -1,19 +1,32 @@
 package br.edu.ifsuldeminas.mch.sd.avro;
 
+import br.edu.ifsuldeminas.mch.sd.pojos.Address;
+import br.edu.ifsuldeminas.mch.sd.pojos.Person;
+import java.util.Calendar;
+
 public class Main {
     public static void main(String[] args) {
+        String arquivoTeste = "person.avro";
+
         try {
-            System.out.println("-> Iniciando Teste Avro...");
+            Calendar cal = Calendar.getInstance();
+            cal.set(2005, Calendar.JANUARY, 12);
+            Address address = new Address("Rua do KKJão", 24, "Pobres", "69.666-000", "Machado", "MG");
+            Person joaoOriginal = new Person("João Henrique", "123.321.221.21", cal.getTime(), address);
 
-            // Chama o Writer
-            Writer.main(args);
+            System.out.println("--- INICIANDO TESTE APACHE AVRO ---");
 
-            // Chama o Reader
-            Reader.main(args);
+            Writer writer = new Writer();
+            writer.serialize(joaoOriginal, arquivoTeste);
 
-            System.out.println("-> Teste Avro finalizado com sucesso!");
+            Reader reader = new Reader();
+            Person joaoRecuperado = reader.deserialize(arquivoTeste);
+
+            System.out.println("\n[Sucesso] Objeto recuperado do arquivo binário:");
+            System.out.println(joaoRecuperado);
+
         } catch (Exception e) {
-            System.err.println("Erro durante o teste Avro: " + e.getMessage());
+            System.err.println("Erro durante a execução dos testes do Avro:");
             e.printStackTrace();
         }
     }
